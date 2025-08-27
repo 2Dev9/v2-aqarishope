@@ -1,0 +1,2444 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>عقاري شوب - موقع العقارات الأول</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link rel="icon" href="logo.png">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        /* Updated carousel animation to show one ad at a time with professional transitions */
+        .ads-carousel {
+            overflow: hidden;
+            position: relative;
+            width: 100%;
+            height: 450px; /* Increased height for better desktop experience */
+            display: flex;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .ads-track {
+            position: relative;
+            width: 100%;
+            max-width: 1000px; /* Reduced max-width for better desktop proportions */
+            height: 450px; /* Increased height for better desktop experience */
+        }
+        
+        .ads-track:hover {
+            transition-duration: 1.2s;
+        }
+        
+        .ad-item {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 450px; /* Increased height for better desktop experience */
+            opacity: 0;
+            transition: opacity 0.8s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+        }
+        
+        .ad-item.active {
+            opacity: 1;
+        }
+
+        .ad-item img,
+        .ad-item video {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 12px;
+        }
+
+        /* Added desktop-specific sizing for better proportions */
+        @media (min-width: 1200px) {
+            .ads-carousel {
+                height: 500px;
+            }
+            
+            .ads-track {
+                height: 500px;
+                max-width: 1100px;
+            }
+            
+            .ad-item {
+                height: 500px;
+            }
+        }
+
+        @media (max-width: 1200px) {
+            .ads-track {
+                max-width: 95%;
+                margin: 0 auto;
+            }
+        }
+
+        /* Tablet-specific optimizations */
+        @media (max-width: 992px) {
+            .ads-carousel {
+                height: 350px;
+            }
+            
+            .ads-track {
+                height: 350px;
+            }
+            
+            .ad-item {
+                height: 350px;
+            }
+        }
+
+        /* Small mobile devices */
+        @media (max-width: 768px) {
+            .ads-carousel {
+                height: 250px;
+            }
+            
+            .ads-track {
+                height: 250px;
+            }
+            
+            .ad-item {
+                height: 250px;
+            }
+        }
+
+        /* Landscape mobile orientation */
+        @media (max-width: 480px) {
+            .ads-carousel {
+                height: 200px;
+            }
+            
+            .ads-track {
+                height: 200px;
+            }
+            
+            .ad-item {
+                height: 200px;
+            }
+        }
+
+        /* Added responsive design for different screen sizes */
+        @media (max-width: 992px) {
+            .mobile-actions {
+                display: flex;
+                gap: 10px;
+                justify-content: flex-end;
+                margin-top: 8px;
+            }
+        }
+
+        /* Updated color scheme to use only blue variations */
+        :root {
+            --primary-blue: #1e40af;
+            --secondary-blue: #3b82f6;
+            --light-blue: #dbeafe;
+            --dark-blue: #1e3a8a;
+            --accent-blue: #60a5fa;
+            --glass-bg: rgba(59, 130, 246, 0.1);
+            --glass-border: rgba(59, 130, 246, 0.2);
+            --glass-shadow: 0 8px 32px 0 rgba(30, 64, 175, 0.37);
+            --text-color: #1e3a8a;
+            --bg-gradient: linear-gradient(135deg, #3b82f6 0%, #1e40af 100%);
+        }
+
+        [data-theme="dark"] {
+            --primary-blue: #60a5fa;
+            --secondary-blue: #93c5fd;
+            --light-blue: #1e3a8a;
+            --dark-blue: #0f172a;
+            --accent-blue: #bfdbfe;
+            --glass-bg: rgba(30, 58, 138, 0.2);
+            --glass-border: rgba(96, 165, 250, 0.2);
+            --glass-shadow: 0 8px 32px 0 rgba(30, 64, 175, 0.5);
+            --text-color: #bfdbfe;
+            --bg-gradient: linear-gradient(135deg, #1e3a8a 0%, #0f172a 100%);
+        }
+
+        [data-theme="dark"] body {
+            background: var(--bg-gradient);
+            color: var(--text-color);
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            background: var(--bg-gradient);
+            color: var(--text-color);
+            min-height: 100vh;
+        }
+
+        /* Removed floating contact buttons styles and added modal contact buttons styles */
+        .modal-contact-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 20px;
+            flex-wrap: wrap;
+        }
+
+        .modal-contact-btn {
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-decoration: none;
+            color: white;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            min-width: 140px;
+            justify-content: center;
+        }
+
+        .modal-contact-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+
+        .whatsapp-modal-btn {
+            background: #25d366;
+        }
+
+        .phone-modal-btn {
+            background: var(--primary-blue);
+        }
+
+        @media (max-width: 768px) {
+            .modal-contact-buttons {
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .modal-contact-btn {
+                width: 100%;
+                max-width: 200px;
+            }
+        }
+
+        .glass {
+            background: var(--glass-bg);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 1px solid var(--glass-border);
+            box-shadow: var(--glass-shadow);
+        }
+
+        /* Simplified header with cleaner blue styling */
+        .header {
+            background: rgba(30, 64, 175, 0.9);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+            border-bottom: 1px solid rgba(96, 165, 250, 0.3);
+            color: white;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            transition: all 0.3s ease;
+        }
+
+        [data-theme="dark"] .header {
+            background: rgba(30, 58, 138, 0.9);
+            border-bottom: 1px solid rgba(191, 219, 254, 0.2);
+        }
+
+        .nav-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        .logo-image {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            object-fit: cover;
+            /* box-shadow: 0 0 5px #dbeafe; */
+            /* border: 2px solid rgba(255, 255, 255, 0.3); */
+        }
+
+        .nav-menu {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-menu a {
+            color: white;
+            text-decoration: none;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            transition: all 0.3s;
+            backdrop-filter: blur(5px);
+        }
+
+        .nav-menu a:hover {
+            background: var(--accent-blue);
+            color: var(--dark-blue);
+            transform: translateY(-2px);
+        }
+
+        .auth-buttons {
+            display: flex;
+            gap: 1rem;
+            align-items: center;
+        }
+
+        .theme-toggle {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            color: white;
+            padding: 0.5rem;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s;
+            backdrop-filter: blur(10px);
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .theme-toggle:hover {
+            background: var(--accent-blue);
+            color: var(--dark-blue);
+            transform: scale(1.1);
+        }
+
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s;
+            font-weight: 500;
+            backdrop-filter: blur(10px);
+        }
+
+        .btn-primary {
+            background: var(--primary-blue);
+            color: white;
+            border: 1px solid var(--accent-blue);
+        }
+
+        .btn-secondary {
+            background: var(--secondary-blue);
+            color: white;
+            border: 1px solid var(--accent-blue);
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(30, 64, 175, 0.4);
+            background: var(--accent-blue);
+            color: var(--dark-blue);
+        }
+
+        /* Simplified hero section with blue gradient */
+        .hero {
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue)), url('/placeholder.svg?height=600&width=1200') center/cover;
+            color: white;
+            text-align: center;
+            padding: 8rem 2rem 6rem;
+            margin-top: 80px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        [data-theme="dark"] .hero {
+            background: linear-gradient(135deg, var(--dark-blue), var(--primary-blue)), url('/placeholder.svg?height=600&width=1200') center/cover;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23ffffff' fill-opacity='0.1'%3E%3Ccircle cx='30' cy='30' r='2'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") repeat;
+            animation: float 20s infinite linear;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0px); }
+            100% { transform: translateY(-60px); }
+        }
+
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(30, 64, 175, 0.5);
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            position: relative;
+            z-index: 2;
+            opacity: 0.95;
+        }
+
+        /* Simplified search bar with blue theme */
+        .search-container {
+            max-width: 700px;
+            margin: 0 auto;
+            position: relative;
+            z-index: 2;
+        }
+
+        .search-bar {
+            display: flex;
+            background: var(--glass-bg);
+            backdrop-filter: blur(15px);
+            border: 1px solid var(--glass-border);
+            border-radius: 50px;
+            overflow: hidden;
+            box-shadow: var(--glass-shadow);
+            margin-bottom: 1rem;
+        }
+
+        .search-filters {
+            display: flex;
+            justify-content: center;
+            gap: 0.8rem;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: all 0.3s;
+            backdrop-filter: blur(10px);
+            font-size: 0.9rem;
+        }
+
+        .filter-btn:hover, .filter-btn.active {
+            background: var(--accent-blue);
+            color: var(--dark-blue);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(30, 64, 175, 0.3);
+        }
+
+        .search-bar input {
+            flex: 1;
+            padding: 1.2rem 1.5rem;
+            border: none;
+            font-size: 1rem;
+            background: transparent;
+            color: white;
+            outline: none;
+        }
+
+        .search-bar input::placeholder {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .search-bar button {
+            background: var(--primary-blue);
+            color: white;
+            border: none;
+            padding: 1.2rem 2rem;
+            cursor: pointer;
+            font-size: 1rem;
+            transition: all 0.3s;
+            backdrop-filter: blur(10px);
+        }
+
+        .search-bar button:hover {
+            background: var(--accent-blue);
+            color: var(--dark-blue);
+            transform: scale(1.05);
+        }
+
+        /* Simplified categories section */
+        .categories {
+            padding: 4rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.2rem;
+            margin-bottom: 3rem;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(30, 64, 175, 0.5);
+        }
+
+        [data-theme="dark"] .section-title {
+            color: var(--text-color);
+        }
+
+        .categories-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .category-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(15px);
+            border: 1px solid var(--glass-border);
+            padding: 2rem;
+            border-radius: 20px;
+            text-align: center;
+            box-shadow: var(--glass-shadow);
+            transition: all 0.3s;
+            cursor: pointer;
+            color: white;
+        }
+
+        [data-theme="dark"] .category-card {
+            color: var(--text-color);
+        }
+
+        .category-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            box-shadow: 0 15px 40px rgba(30, 64, 175, 0.4);
+            background: var(--accent-blue);
+            color: var(--dark-blue);
+        }
+
+        .category-card i {
+            font-size: 2.5rem;
+            color: var(--accent-blue);
+            margin-bottom: 1rem;
+            filter: drop-shadow(0 0 10px rgba(96, 165, 250, 0.5));
+        }
+
+        .category-card:hover i {
+            color: var(--dark-blue);
+        }
+
+        .category-card h3 {
+            font-size: 1.2rem;
+            margin-bottom: 0.5rem;
+            color: white;
+        }
+
+        [data-theme="dark"] .category-card h3 {
+            color: var(--text-color);
+        }
+
+        .category-card:hover h3 {
+            color: var(--dark-blue);
+        }
+
+        /* Simplified properties section */
+        .properties {
+            background: var(--glass-bg);
+            backdrop-filter: blur(10px);
+            padding: 4rem 2rem;
+        }
+
+        .properties-container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .properties-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .property-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(15px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: 1.5rem;
+            box-shadow: var(--glass-shadow);
+            transition: all 0.3s;
+            margin-bottom: 2rem;
+        }
+
+        .property-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(30, 64, 175, 0.4);
+        }
+
+        .property-image {
+            height: 200px;
+            background: url('/placeholder.svg?height=200&width=300') center/cover;
+            position: relative;
+        }
+
+        .property-price {
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            background: var(--primary-blue);
+            backdrop-filter: blur(10px);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            font-weight: bold;
+            border: 1px solid var(--accent-blue);
+        }
+
+        .property-info {
+            padding: 1.5rem;
+            color: white;
+        }
+
+        [data-theme="dark"] .property-info {
+            color: var(--text-color);
+        }
+
+        .property-info h3 {
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+            color: white;
+        }
+
+        [data-theme="dark"] .property-info h3 {
+            color: var(--text-color);
+        }
+
+        .property-details {
+            display: flex;
+            justify-content: space-between;
+            margin: 1rem 0;
+            color: rgba(255, 255, 255, 0.8);
+            font-size: 0.9rem;
+        }
+
+        [data-theme="dark"] .property-details {
+            color: rgba(191, 219, 254, 0.8);
+        }
+
+        /* Simplified services section */
+        .services {
+            padding: 4rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .service-card {
+            background: var(--glass-bg);
+            backdrop-filter: blur(15px);
+            border: 1px solid var(--glass-border);
+            padding: 2rem;
+            border-radius: 20px;
+            box-shadow: var(--glass-shadow);
+            text-align: center;
+            transition: all 0.3s;
+            color: white;
+        }
+
+        [data-theme="dark"] .service-card {
+            color: var(--text-color);
+        }
+
+        .service-card:hover {
+            transform: translateY(-5px);
+            background: var(--accent-blue);
+            color: var(--dark-blue);
+        }
+
+        .service-card i {
+            font-size: 2.2rem;
+            color: var(--accent-blue);
+            margin-bottom: 1rem;
+            filter: drop-shadow(0 0 10px rgba(96, 165, 250, 0.5));
+        }
+
+        .service-card:hover i {
+            color: var(--dark-blue);
+        }
+
+        /* Simplified AI section */
+        .ai-section {
+            background: linear-gradient(135deg, var(--primary-blue), var(--secondary-blue));
+            backdrop-filter: blur(20px);
+            color: white;
+            padding: 4rem 2rem;
+            text-align: center;
+            border-top: 1px solid var(--glass-border);
+            border-bottom: 1px solid var(--glass-border);
+        }
+
+        [data-theme="dark"] .ai-section {
+            background: linear-gradient(135deg, var(--dark-blue), var(--primary-blue));
+        }
+
+        .ai-features {
+            max-width: 800px;
+            margin: 2rem auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+        }
+
+        .ai-feature {
+            padding: 1.5rem;
+            background: var(--glass-bg);
+            backdrop-filter: blur(15px);
+            border: 1px solid var(--glass-border);
+            border-radius: 15px;
+            transition: all 0.3s;
+        }
+
+        .ai-feature:hover {
+            transform: translateY(-5px);
+            background: rgba(255,255,255,0.2);
+        }
+
+        /* Simplified footer */
+        .footer {
+            background: var(--primary-blue);
+            backdrop-filter: blur(20px);
+            border-top: 1px solid var(--glass-border);
+            color: white;
+            padding: 3rem 2rem 1rem;
+            text-align: center;
+        }
+
+        [data-theme="dark"] .footer {
+            background: var(--dark-blue);
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .footer-section h3 {
+            margin-bottom: 1rem;
+            color: var(--accent-blue);
+        }
+
+        .footer-section a {
+            color: white;
+            text-decoration: none;
+            display: block;
+            margin-bottom: 0.5rem;
+            transition: color 0.3s;
+        }
+
+        .footer-section a:hover {
+            color: var(--accent-blue);
+        }
+
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(96, 165, 250, 0.3);
+            border-radius: 50%;
+            border-top-color: var(--primary-blue);
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .scroll-indicator {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 0%;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent-blue), var(--primary-blue));
+            z-index: 9999;
+            transition: width 0.3s ease;
+        }
+
+        /* Enhanced modal styles with better dark mode support */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 2000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.7);
+            backdrop-filter: blur(5px);
+        }
+
+        .modal-content {
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            margin: 5% auto;
+            padding: 2rem;
+            border-radius: 20px;
+            width: 90%;
+            max-width: 500px;
+            box-shadow: var(--glass-shadow);
+        }
+
+        [data-theme="dark"] .modal-content {
+            background: rgba(30, 58, 138, 0.95);
+            color: var(--text-color);
+        }
+
+        .close {
+            color: #aaa;
+            float: left;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .close:hover {
+            color: var(--primary-blue);
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--dark-blue);
+        }
+
+        [data-theme="dark"] .form-group label {
+            color: var(--text-color);
+        }
+
+        .form-group input, .form-group select {
+            width: 100%;
+            padding: 0.75rem;
+            border: 2px solid var(--glass-border);
+            border-radius: 8px;
+            font-size: 1rem;
+            background: rgba(255, 255, 255, 0.9);
+            transition: border-color 0.3s;
+        }
+
+        [data-theme="dark"] .form-group input, 
+        [data-theme="dark"] .form-group select {
+            background: rgba(30, 58, 138, 0.9);
+            color: var(--text-color);
+        }
+
+        .form-group input:focus, .form-group select:focus {
+            outline: none;
+            border-color: var(--primary-blue);
+        }
+
+        /* Added property detail modal styles */
+        .property-detail-modal .modal-content {
+            max-width: 800px;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .property-detail-header {
+            display: flex;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .property-detail-image {
+            width: 300px;
+            height: 200px;
+            border-radius: 15px;
+            background: url('/placeholder.svg?height=200&width=300') center/cover;
+        }
+
+        .property-detail-info h2 {
+            color: var(--primary-blue);
+            margin-bottom: 1rem;
+        }
+
+        .property-features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+
+        .feature-item {
+            background: var(--glass-bg);
+            padding: 1rem;
+            border-radius: 10px;
+            text-align: center;
+            border: 1px solid var(--glass-border);
+        }
+
+        /* Simplified responsive design */
+        @media (max-width: 768px) {
+            .nav-menu {
+                display: none;
+            }
+            
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+            
+            .search-bar {
+                flex-direction: column;
+                border-radius: 20px;
+            }
+            
+            .categories-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 1rem;
+            }
+
+            .category-card {
+                padding: 1.5rem;
+            }
+
+            .property-detail-header {
+                flex-direction: column;
+            }
+
+            .property-detail-image {
+                width: 100%;
+            }
+
+            .search-filters {
+                gap: 0.5rem;
+            }
+
+            .filter-btn {
+                padding: 0.4rem 0.8rem;
+                font-size: 0.85rem;
+            }
+
+            .section-title {
+                font-size: 1.8rem;
+            }
+        }
+
+        /* Enhanced responsive design for all devices */
+        /* Mobile-first approach with better fluid scaling */
+        .nav-container {
+            padding: 0 clamp(1rem, 4vw, 2rem);
+        }
+
+        .logo {
+            font-size: clamp(1.2rem, 4vw, 2rem);
+        }
+
+        .logo-image {
+            width: clamp(40px, 8vw, 60px);
+            height: clamp(40px, 8vw, 60px);
+        }
+
+        .hero {
+            padding: clamp(6rem, 15vh, 8rem) clamp(1rem, 4vw, 2rem) clamp(4rem, 10vh, 6rem);
+        }
+
+        .hero h1 {
+            font-size: clamp(1.8rem, 6vw, 3rem);
+        }
+
+        .hero p {
+            font-size: clamp(1rem, 3vw, 1.2rem);
+        }
+
+        .section-title {
+            font-size: clamp(1.5rem, 5vw, 2.2rem);
+        }
+
+        .categories, .properties {
+            padding: clamp(2rem, 8vh, 4rem) clamp(1rem, 4vw, 2rem);
+        }
+
+        /* Better grid responsiveness */
+        .categories-grid {
+            grid-template-columns: repeat(auto-fit, minmax(clamp(150px, 25vw, 200px), 1fr));
+            gap: clamp(1rem, 3vw, 1.5rem);
+        }
+
+        .category-card {
+            padding: clamp(1rem, 4vw, 2rem);
+        }
+
+        .category-card i {
+            font-size: clamp(1.5rem, 5vw, 2.5rem);
+        }
+
+        /* Enhanced search bar responsiveness */
+        .search-container {
+            max-width: clamp(300px, 90vw, 700px);
+        }
+
+        .search-bar input {
+            padding: clamp(0.8rem, 3vw, 1.2rem) clamp(1rem, 4vw, 1.5rem);
+            font-size: clamp(0.9rem, 3vw, 1rem);
+        }
+
+        .search-bar button {
+            padding: clamp(0.8rem, 3vw, 1.2rem) clamp(1rem, 4vw, 2rem);
+            font-size: clamp(0.9rem, 3vw, 1rem);
+        }
+
+        .filter-btn {
+            padding: clamp(0.4rem, 2vw, 0.5rem) clamp(0.8rem, 3vw, 1rem);
+            font-size: clamp(0.8rem, 2.5vw, 0.9rem);
+        }
+
+        /* Better touch targets for mobile */
+        .nav-menu a,
+        .btn,
+        .theme-toggle,
+        .filter-btn {
+            min-height: 44px;
+            min-width: 44px;
+        }
+
+        /* Improved mobile navigation */
+        @media (max-width: 768px) {
+            .nav-container {
+                flex-wrap: wrap;
+                gap: 1rem;
+            }
+
+            .auth-buttons {
+                order: 3;
+                width: 100%;
+                justify-content: center;
+                margin-top: 1rem;
+            }
+
+            .search-bar {
+                flex-direction: column;
+                border-radius: 15px;
+            }
+
+            .search-filters {
+                justify-content: center;
+                gap: clamp(0.3rem, 2vw, 0.5rem);
+            }
+
+            .categories-grid {
+                grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+            }
+        }
+
+        /* Ultra-wide screen optimization */
+        @media (min-width: 1400px) {
+            .nav-container,
+            .categories,
+            .properties-container {
+                max-width: 1400px;
+            }
+        }
+
+        /* Tablet-specific optimizations */
+        @media (min-width: 769px) and (max-width: 1024px) {
+            .categories-grid {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .hero {
+                padding: 7rem 2rem 5rem;
+            }
+        }
+
+        /* Small mobile devices */
+        @media (max-width: 480px) {
+            .hero {
+                padding: 5rem 1rem 3rem;
+            }
+
+            .search-container {
+                margin: 0 0.5rem;
+            }
+
+            .categories-grid {
+                grid-template-columns: 1fr 1fr;
+                gap: 0.8rem;
+            }
+
+            .category-card {
+                padding: 1rem;
+            }
+        }
+
+        /* Landscape mobile orientation */
+        @media (max-height: 500px) and (orientation: landscape) {
+            .hero {
+                padding: 3rem 2rem 2rem;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero p {
+                font-size: 1rem;
+                margin-bottom: 1rem;
+            }
+        }
+    </style>
+
+<style>
+.property-card {
+  background: #fff;
+  border-radius: 12px;
+  box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+}
+.property-image-wrapper {
+  position: relative;
+  width: 100%;
+  height: 220px;
+  overflow: hidden;
+}
+.property-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.property-price-tag {
+  position: absolute;
+  top: 12px;
+  left: 12px;
+  background: #0d6efd;
+  color: #fff;
+  padding: 6px 14px;
+  border-radius: 24px;
+  font-weight: bold;
+}
+.property-info {
+  padding: 16px;
+  text-align: center;
+}
+.property-title {
+  font-size: 18px;
+  margin-bottom: 8px;
+  font-weight: bold;
+}
+.property-desc {
+  font-size: 14px;
+  margin-bottom: 12px;
+  color: #444;
+}
+.property-details {
+  display: flex;
+  justify-content: space-around;
+  font-size: 14px;
+  margin-bottom: 14px;
+}
+.property-details span {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.details-btn {
+  background: none;
+  border: 1px solid #0d6efd;
+  color: #0d6efd;
+  padding: 8px 16px;
+  border-radius: 24px;
+  cursor: pointer;
+  transition: all 0.3s;
+}
+.details-btn:hover {
+  background: #0d6efd;
+  color: #fff;
+}
+</style>
+
+
+<style>
+  /* ===== تحسين الهيدر ===== */
+        /* Enhanced button styling with black shadow */
+        #addPropertyBtn, #addPropertyBtnMobile {
+            background: linear-gradient(135deg, #2563eb 0%, #1d4ed8 100%) !important;
+            border: none !important;
+            color: white !important;
+            font-weight: 600 !important;
+            letter-spacing: 0.5px !important;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4), 0 2px 4px rgba(0, 0, 0, 0.3) !important;
+            border-radius: 25px !important;
+            padding: 12px 24px !important;
+        }
+
+        #addPropertyBtn:hover, #addPropertyBtnMobile:hover {
+            background: linear-gradient(135deg, #1d4ed8 0%, #1e40af 100%) !important;
+            transform: translateY(-2px) !important;
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.5), 0 4px 8px rgba(0, 0, 0, 0.4) !important;
+        }
+
+        #addPropertyBtn:active, #addPropertyBtnMobile:active {
+            transform: translateY(0) !important;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3) !important;
+        }
+
+  #addPropertyBtn, #addPropertyBtnMobile {
+    background: #3b82f6;
+    border: none;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(59, 130, 246, 0.25);
+    border-radius: 8px !important;
+    padding: 12px 24px;
+    font-size: 15px;
+    color: white;
+  }
+
+  /* Removed complex shimmer effect and simplified hover state */
+  #addPropertyBtn:hover, #addPropertyBtnMobile:hover {
+    background: #2563eb;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(59, 130, 246, 0.35);
+  }
+
+  #addPropertyBtn:active, #addPropertyBtnMobile:active {
+    transform: translateY(0);
+    box-shadow: 0 2px 8px rgba(59, 130, 246, 0.3);
+  }
+
+  /* في الموبايل: الزرين بمحاذاة بعض */
+  @media (max-width: 992px) {
+    .mobile-actions {
+      display: flex;
+      gap: 10px;
+      justify-content: flex-end;
+      margin-top: 8px;
+    }
+  }
+
+  .empty{
+    height: 200px;
+  }
+</style>
+<style>
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .ad-card {
+            animation: fadeInUp 0.6s ease-out;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        
+        .ad-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.15) !important;
+        }
+        
+        .ad-media {
+            transition: transform 0.3s ease;
+        }
+        
+        .ad-card:hover .ad-media {
+            transform: scale(1.05);
+        }
+    </style>
+
+
+<style>
+/* ===== تحسين الهيدر ===== */
+header {
+  background: #ffffff;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.08); /* ظل ناعم */
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+}
+
+header nav {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 15px 30px;
+}
+
+header nav a {
+  text-decoration: none;
+  color: #333;
+  font-weight: 500;
+  margin: 0 15px;
+  transition: color .3s ease, transform .2s ease;
+}
+
+header nav a:hover {
+  color: #007bff;                 /* لون أزرق أنيق عند المرور */
+  transform: translateY(-2px);    /* حركة خفيفة */
+}
+</style>
+
+</head>
+<body>
+    <div class="scroll-indicator" id="scrollIndicator"></div>
+
+    <!-- Updated logo placeholder with blue theme -->
+    <header class="header" id="header">
+        <div class="nav-container">
+            <div class="logo">
+                <!-- Updated logo image source to logo1.png -->
+                <img src="logo1.png" alt="عقاري شوب" class="logo-image">
+                عقاري شوب
+            </div>
+            <nav>
+                <ul class="nav-menu">
+                    <li><a href="#home">الرئيسية</a></li>
+                    <li><a href="#properties">العقارات</a></li>
+                    <li><a href="#services">الخدمات</a></li>
+                    <li><a href="#ai">Ai</a></li>
+                    <a href="add_property.html" id="addPropertyBtn" class="btn btn-primary" style="display:none;">
+  إضافة عقار
+</a>
+
+                    <!-- <li><a href="#consultation">الاستشارات</a></li> -->
+                </ul>
+            </nav>
+            <div class="auth-buttons">
+                <!-- Added dark mode toggle button -->
+                <button class="theme-toggle" id="theme-toggle" title="تبديل الوضع المظلم">
+                    <i class="fas fa-moon" id="themeIcon"></i>
+                </button>
+                <a href="login.html" class="btn btn-primary">تسجيل الدخول</a>
+                <a href="register.html" class="btn btn-secondary">إنشاء حساب</a>
+            </div>
+        </div>
+    
+<!-- زر إضافة عقار يظهر فقط في الموبايل -->
+<a href="add_property.html" id="addPropertyBtnMobile"
+   class="btn btn-success rounded-pill px-3 ms-auto me-2 d-none d-sm-inline-block d-lg-none">
+   + إضافة عقار
+</a>
+
+</header>
+
+<section><div class="empty"></div></section>
+
+<section id="adsSection" style="background: linear-gradient(135deg, #f8fafc 0%, #e2e8f0 100%); padding: 60px 20px; position: relative;">
+        <!-- Enhanced background with gradient and increased padding -->
+        <div style="max-width: 1200px; margin: auto; position: relative;">
+            <div style="text-align: center; margin-bottom: 50px;">
+                <h2 style="font-family: 'Segoe UI', Tahoma, sans-serif; font-size: 2.5rem; font-weight: 700; color: #1e293b; margin-bottom: 12px; letter-spacing: -0.025em;">الإعلانات </h2>
+            </div>
+            <!-- Added professional header with subtitle and better typography -->
+            
+            <div class="ads-carousel">
+                <div id="adsTrack" class="ads-track"></div>
+            </div>
+            
+            <div id="adsLoading" style="display: none; text-align: center; padding: 60px 20px;">
+                <div style="display: inline-block; width: 40px; height: 40px; border: 3px solid #e2e8f0; border-top: 3px solid #3b82f6; border-radius: 50%; animation: spin 1s linear infinite;"></div>
+                <p style="margin-top: 16px; color: #64748b; font-family: 'Segoe UI', Tahoma, sans-serif;">جاري تحميل الإعلانات...</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="ads"><div id="adsBar"></div></section>
+
+    <section id="ads"><div id="adsBar"></div></section>
+
+    <!-- Hero Section -->
+    <section class="hero" id="home">
+        <h1>مرحباً بك في عقاري شوب</h1>
+        <p>موقعك الأول للعقارات في المنطقة - ابحث عن منزل أحلامك أو استثمارك المثالي</p>
+        <!-- Enhanced search container with filters -->
+        <div class="search-container">
+            <div class="search-bar">
+                <input type="text" id="searchInput" placeholder="ابحث عن عقار، موقع، أو نوع العقار...">
+                <button onclick="performSearch()"><i class="fas fa-search"></i> بحث</button>
+            </div>
+            <div class="search-filters">
+                <button class="filter-btn active" data-filter="all">الكل</button>
+                <button class="filter-btn" data-filter="sale">للبيع</button>
+                <button class="filter-btn" data-filter="rent">للإيجار</button>
+                <button class="filter-btn" data-filter="land">أراضي</button>
+                <button class="filter-btn" data-filter="commercial">تجاري</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Properties Section -->
+    <section class="properties" id="properties">
+    <!-- <div class="properties-container">
+        <h2 class="section-title">العقارات المميزة في الجزائر</h2>
+        <div class="properties-grid" id="propertiesGrid">
+            
+            فيلا للبيع
+            <div class="property-card" data-category="sale" data-price="750000000">
+                <div class="property-image" style="background-image: url('p1.png');">
+                    <div class="property-price">750,000,000 DA</div>
+                </div>
+                <div class="property-info">
+                    <h3>فيلا حديثة في الجزائر العاصمة</h3>
+                    <p>فيلا فاخرة بتصميم عصري ومواصفات عالية في حي راقي</p>
+                    <div class="property-details">
+                        <span><i class="fas fa-bed"></i> 5 غرف</span>
+                        <span><i class="fas fa-bath"></i> 3 حمامات</span>
+                        <span><i class="fas fa-ruler-combined"></i> 350 م²</span>
+                    </div>
+                    <button class="btn btn-primary" style="width: 100%;" onclick="showPropertyDetails('villa-1')">عرض التفاصيل</button>
+                </div>
+            </div>
+
+            شقة للكراء
+            <div class="property-card" data-category="rent" data-price="45000">
+                <div class="property-image" style="background-image: url('p3.png');">
+                    <div class="property-price">45,000 DA/شهر</div>
+                </div>
+                <div class="property-info">
+                    <h3>شقة عائلية في وهران</h3>
+                    <p>شقة واسعة في موقع متميز قريب من الخدمات الأساسية</p>
+                    <div class="property-details">
+                        <span><i class="fas fa-bed"></i> 3 غرف</span>
+                        <span><i class="fas fa-bath"></i> 2 حمام</span>
+                        <span><i class="fas fa-ruler-combined"></i> 140 م²</span>
+                    </div>
+                    <button class="btn btn-primary" style="width: 100%;" onclick="showPropertyDetails('apartment-1')">عرض التفاصيل</button>
+                </div>
+            </div>
+
+            مبنى تجاري
+            <div class="property-card" data-category="commercial" data-price="2000000000">
+                <div class="property-image" style="background-image: url('p2.png');">
+                    <div class="property-price">2,000,000,000 DA</div>
+                </div>
+                <div class="property-info">
+                    <h3>مبنى تجاري للاستثمار في قسنطينة</h3>
+                    <p>مبنى تجاري ضخم في موقع حيوي مناسب للمشاريع الكبرى</p>
+                    <div class="property-details">
+                        <span><i class="fas fa-building"></i> 5 طوابق</span>
+                        <span><i class="fas fa-car"></i> موقف سيارات</span>
+                        <span><i class="fas fa-ruler-combined"></i> 900 م²</span>
+                    </div>
+                    <button class="btn btn-primary" style="width: 100%;" onclick="showPropertyDetails('commercial-1')">عرض التفاصيل</button>
+                </div>
+            </div>
+
+            أرض للبناء
+            <div class="property-card" data-category="land" data-price="1200000">
+                <div class="property-image" style="background-image: url('p4.png');">
+                    <div class="property-price">1,200,000 DA</div>
+                </div>
+                <div class="property-info">
+                    <h3>أرض سكنية في البليدة</h3>
+                    <p>أرض في موقع ممتاز مناسبة للبناء السكني</p>
+                    <div class="property-details">
+                        <span><i class="fas fa-map"></i> سكني</span>
+                        <span><i class="fas fa-road"></i> واجهتين</span>
+                        <span><i class="fas fa-ruler-combined"></i> 650 م²</span>
+                    </div>
+                    <button class="btn btn-primary" style="width: 100%;" onclick="showPropertyDetails('land-1')">عرض التفاصيل</button>
+                
+    <div class="modal-actions" style="margin-top:16px;display:flex;gap:12px;justify-content:center">
+      <a class="call-btn" href="#" target="_blank" 
+         style="background:#0d6efd;color:#fff;padding:10px 20px;border-radius:8px;text-decoration:none">
+         📞 اتصل الآن
+      </a>
+      <a class="wa-btn" href="#" target="_blank"
+         style="background:#25d366;color:#fff;padding:10px 20px;border-radius:8px;text-decoration:none">
+         💬 واتساب
+      </a>
+    </div>
+    </div>
+            </div>
+        </div>
+    </div> -->
+    <div id="propertiesGrid" class="grid"></div>
+
+</section>
+
+
+    <!-- AI Section -->
+    <section class="ai-section" id="ai">
+        <h2 class="section-title">ركن الذكاء الاصطناعي</h2>
+        <p>تقنيات متطورة لتصميم وتخصيص عقارك</p>
+        <div class="ai-features">
+            <div class="ai-feature">
+                <i class="fas fa-home"></i>
+                <h3>توليد تصاميم المنازل</h3>
+                <p>تصاميم مخصصة بالذكاء الاصطناعي</p>
+            </div>
+            <div class="ai-feature">
+                <i class="fas fa-palette"></i>
+                <h3>تغيير الديكور</h3>
+                <p>تجربة ديكورات مختلفة افتراضياً</p>
+            </div>
+            <div class="ai-feature">
+                <i class="fas fa-paint-brush"></i>
+                <h3>تعديل الألوان</h3>
+                <p>اختبار ألوان الواجهات والديكور</p>
+            </div>
+        </div>
+        <button class="btn btn-primary" style="margin-top: 2rem;">جرب الآن (قريباً)</button>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services" id="services">
+        <h2 class="section-title">خدمات ما بعد البيع</h2>
+        <div class="services-grid">
+            <div class="service-card">
+                <i class="fas fa-paint-roller"></i>
+                <h3>الدهان والتشطيبات</h3>
+                <p>خدمات دهان وتشطيب عالية الجودة</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-tools"></i>
+                <h3>التصليح والصيانة</h3>
+                <p>صيانة شاملة لجميع أجزاء العقار</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-faucet"></i>
+                <h3>السباكة</h3>
+                <p>خدمات سباكة متخصصة ومضمونة</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-hammer"></i>
+                <h3>خدمة الصنوير (الجبس)</h3>
+                <p>أعمال الجبس والديكورات الداخلية</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-bullhorn"></i>
+                <h3>الإشهار والتسويق</h3>
+                <p>تسويق عقارك بأفضل الطرق</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-bolt"></i>
+                <h3>الأسلاك الكهربائية</h3>
+                <p>تمديد وتركيب الأنظمة الكهربائية</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-truck"></i>
+                <h3>نقل وتركيب الأثاث</h3>
+                <p>خدمات نقل وتركيب شاملة</p>
+            </div>
+            <div class="service-card">
+                <i class="fas fa-comments"></i>
+                <h3>الاستشارات</h3>
+                <p>نصائح وخبرة من المختصين</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>عقاري شوب</h3>
+                <p>موقعك الأول للعقارات والخدمات العقارية المتكاملة</p>
+            </div>
+            <div class="footer-section">
+                <h3>روابط سريعة</h3>
+                <a href="#home">الرئيسية</a>
+                <a href="#properties">العقارات</a>
+                <a href="#services">الخدمات</a>
+                <a href="#ai">الذكاء الاصطناعي</a>
+            </div>
+            <div class="footer-section">
+                <h3>تواصل معنا</h3>
+                <p><i class="fas fa-phone"></i> 0675613026 </p>
+                <p><i class="fas fa-envelope"></i> info@aqarishop.com</p>
+                <p><i class="fas fa-map-marker-alt"></i> سكيكدة، الجزائر</p>
+            </div>
+        </div>
+        <div style="border-top: 1px solid rgba(255,255,255,0.2); padding-top: 1rem; margin-top: 2rem;">
+            <p>&copy; 2025 عقاري شوب. جميع الحقوق محفوظة.</p>
+        </div>
+    </footer>
+
+    <!-- Added property details modal -->
+    <div id="propertyDetailModal" class="modal property-detail-modal">
+        <div class="modal-content">
+            <span class="close" onclick="closeModal('propertyDetailModal')">&times;</span>
+            <div id="propertyDetailContent">
+                <!-- Content will be populated by JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Dark mode functionality
+        const themeToggle = document.getElementById('theme-toggle');
+        const body = document.body;
+
+        function toggleTheme() {
+            const body = document.body;
+            const themeIcon = document.getElementById('themeIcon');
+            
+            if (body.getAttribute('data-theme') === 'dark') {
+                body.removeAttribute('data-theme');
+                themeIcon.className = 'fas fa-moon';
+                localStorage.setItem('theme', 'light');
+            } else {
+                body.setAttribute('data-theme', 'dark');
+                themeIcon.className = 'fas fa-sun';
+                localStorage.setItem('theme', 'dark');
+            }
+        }
+
+        // Load saved theme
+        document.addEventListener('DOMContentLoaded', function() {
+            const savedTheme = localStorage.getItem('theme');
+            const themeIcon = document.getElementById('themeIcon');
+            
+            if (savedTheme === 'dark') {
+                document.body.setAttribute('data-theme', 'dark');
+                themeIcon.className = 'fas fa-sun';
+            }
+        });
+
+       // Property data with phone numbers (Algeria)
+const properties = [
+    {
+        id: 'villa-1',
+        title: 'فيلا حديثة في الجزائر العاصمة',
+        price: '750,000,000 DA',
+        description: 'فيلا فاخرة بتصميم عصري ومواصفات عالية في حي راقي بالعاصمة',
+        features: {
+            'غرف النوم': '5 غرف رئيسية',
+            'الحمامات': '3 حمامات كاملة',
+            'المساحة': '350 متر مربع',
+            'المواقف': 'موقفان مغطّيان',
+            'الحديقة': 'حديقة خاصة 120م²',
+            'المطبخ': 'مطبخ مجهز بالكامل'
+        },
+        contact: '0675613026'
+    },
+    {
+        id: 'apartment-1',
+        title: 'شقة عائلية في وهران',
+        price: '45,000 DA/شهر',
+        description: 'شقة واسعة ومريحة في موقع استراتيجي قريب من جميع الخدمات والمرافق',
+        features: {
+            'غرف النوم': '3 غرف نوم',
+            'الحمامات': '2 حمام كامل',
+            'المساحة': '140 متر مربع',
+            'الصالة': 'صالة واسعة',
+            'المطبخ': 'مطبخ أمريكي',
+            'البلكونة': 'بلكونة مطلة على البحر'
+        },
+        contact: '0675613026'
+    },
+    {
+        id: 'commercial-1',
+        title: 'مبنى تجاري للاستثمار في قسنطينة',
+        price: '2,000,000,000 DA',
+        description: 'مبنى تجاري في موقع حيوي مناسب للاستثمار في المشاريع الكبرى',
+        features: {
+            'الطوابق': '5 طوابق',
+            'المساحة': '900 متر مربع',
+            'المواقف': '20 موقف سيارة',
+            'المصاعد': 'مصعدين حديثين',
+            'الأمان': 'نظام كاميرات وحراسة 24/24',
+            'الموقع': 'شارع تجاري رئيسي'
+        },
+        contact: '0675613026'
+    },
+    {
+        id: 'land-1',
+        title: 'أرض سكنية في البليدة',
+        price: '1,200,000 DA',
+        description: 'أرض في موقع ممتاز مناسبة للبناء السكني مع إطلالة رائعة على الجبال',
+        features: {
+            'المساحة': '650 متر مربع',
+            'النوع': 'سكني',
+            'الشوارع': 'واجهتين (شمالي وشرقي)',
+            'العمق': '30 متر',
+            'العرض': '22 متر',
+            'الخدمات': 'جميع الخدمات متوفرة (ماء + كهرباء + غاز)'
+        },
+        contact: '0675613026'
+    }
+];
+
+        function showPropertyDetails(propertyId) {
+            const property = properties.find(p => p.id === propertyId);
+            if (!property) return;
+
+            const content = `
+                <div class="property-detail-header">
+                    <div class="property-detail-image"></div>
+                    <div class="property-detail-info">
+                        <h2>${property.title}</h2>
+                        <div class="property-price" style="position: static; background: var(--primary-blue); display: inline-block; margin-bottom: 1rem;">
+                            ${property.price}
+                        </div>
+                        <p>${property.description}</p>
+                        <div style="margin-top: 1rem;">
+                            <strong>للتواصل: </strong>
+                            <a href="tel:${property.contact}" style="color: var(--primary-blue);">${property.contact}</a>
+                        </div>
+                    </div>
+                </div>
+                <div class="property-features">
+                    ${Object.entries(property.features).map(([key, value]) => `
+                        <div class="feature-item">
+                            <strong>${key}</strong><br>
+                            ${value}
+                        </div>
+                    `).join('')}
+                </div>
+                <!-- Updated contact buttons to use individual property phone numbers -->
+                <div class="modal-contact-buttons">
+                    <a href="tel:+213${property.contact.replace(/^0/, '')}" class="modal-contact-btn phone-modal-btn">
+                        <i class="fas fa-phone"></i> اتصل الآن
+                    </a>
+                    <a href="https://wa.me/213${property.contact.replace(/^0/, '')}?text=مرحبا، أريد الاستفسار عن ${encodeURIComponent(property.title)}" 
+                       class="modal-contact-btn whatsapp-modal-btn" target="_blank">
+                        <i class="fab fa-whatsapp"></i> واتساب
+                    </a>
+                </div>
+            `;
+
+            document.getElementById('propertyDetailContent').innerHTML = content;
+            openModal('propertyDetailModal');
+        }
+
+        function contactOwner(phone) {
+            window.location.href = `tel:${phone}`;
+        }
+
+        function openWhatsApp(phone, propertyTitle) {
+            const message = encodeURIComponent(`مرحباً، أنا مهتم بالعقار: ${propertyTitle}`);
+            const whatsappUrl = `https://wa.me/${phone}?text=${message}`;
+            window.open(whatsappUrl, '_blank');
+        }
+
+        /* Fixed search function to only filter cards without changing them */
+        function performSearch() {
+            const searchTerm = document.getElementById('searchInput').value.trim();
+            const searchButton = event.target;
+            
+            searchButton.innerHTML = '<span class="loading"></span> جاري البحث...';
+            searchButton.disabled = true;
+            
+            setTimeout(() => {
+                searchButton.innerHTML = '<i class="fas fa-search"></i> بحث';
+                searchButton.disabled = false;
+                
+                const propertyCards = document.querySelectorAll('.property-card');
+                let foundResults = false;
+                
+                if (!searchTerm) {
+                    // Show all properties if search is empty
+                    propertyCards.forEach(property => {
+                        property.style.display = 'block';
+                    });
+                    return;
+                }
+                
+                propertyCards.forEach((property) => {
+                    const title = property.querySelector('h3').textContent.toLowerCase();
+                    const description = property.querySelector('p').textContent.toLowerCase();
+                    const price = property.querySelector('.property-price').textContent.toLowerCase();
+                    const location = property.querySelector('.location') ? property.querySelector('.location').textContent.toLowerCase() : '';
+                    const searchLower = searchTerm.toLowerCase();
+                    
+                    // Simple show/hide without changing card structure
+                    if (title.includes(searchLower) || 
+                        description.includes(searchLower) || 
+                        price.includes(searchLower) ||
+                        location.includes(searchLower)) {
+                        
+                        property.style.display = 'block';
+                        foundResults = true;
+                    } else {
+                        property.style.display = 'none';
+                    }
+                });
+
+                if (!foundResults) {
+                    // Show no results message
+                    showNoResultsMessage();
+                }
+                
+                console.log(`[v0] Search completed for: ${searchTerm}, Found: ${foundResults}`);
+            }, 800);
+        }
+
+        function showNoResultsMessage() {
+            const propertiesSection = document.querySelector('.properties-grid');
+            let noResultsDiv = document.getElementById('noResults');
+            
+            if (!noResultsDiv) {
+                noResultsDiv = document.createElement('div');
+                noResultsDiv.id = 'noResults';
+                noResultsDiv.style.cssText = `
+                    text-align: center;
+                    padding: 3rem;
+                    background: var(--glass-bg);
+                    backdrop-filter: blur(15px);
+                    border: 1px solid var(--glass-border);
+                    border-radius: 20px;
+                    margin: 2rem auto;
+                    max-width: 500px;
+                    color: white;
+                `;
+                noResultsDiv.innerHTML = `
+                    <i class="fas fa-search" style="font-size: 3rem; color: var(--accent-blue); margin-bottom: 1rem;"></i>
+                    <h3>لم يتم العثور على نتائج</h3>
+                    <p>جرب البحث بكلمات مختلفة أو تصفح جميع العقارات</p>
+                    <button onclick="clearSearch()" style="
+                        background: var(--primary-blue);
+                        color: white;
+                        border: none;
+                        padding: 0.8rem 2rem;
+                        border-radius: 25px;
+                        cursor: pointer;
+                        margin-top: 1rem;
+                        transition: all 0.3s;
+                    ">عرض جميع العقارات</button>
+                `;
+                propertiesSection.appendChild(noResultsDiv);
+            }
+            noResultsDiv.style.display = 'block';
+        }
+
+        function clearSearch() {
+            document.getElementById('searchInput').value = '';
+            const propertyCards = document.querySelectorAll('.property-card');
+            const noResultsDiv = document.getElementById('noResults');
+            
+            if (noResultsDiv) {
+                noResultsDiv.style.display = 'none';
+            }
+            
+            propertyCards.forEach(property => {
+                property.style.display = 'block';
+            });
+            
+            // Reset active filter
+            document.querySelectorAll('.filter-btn').forEach(btn => btn.classList.remove('active'));
+            document.querySelector('.filter-btn[data-filter="all"]').classList.add('active');
+        }
+
+        /* Fixed search function to only filter cards without changing them */
+        document.addEventListener('DOMContentLoaded', function() {
+            const filterButtons = document.querySelectorAll('.filter-btn');
+            
+            filterButtons.forEach(button => {
+                button.addEventListener('click', function() {
+                    // Remove active class from all buttons
+                    filterButtons.forEach(btn => btn.classList.remove('active'));
+                    // Add active class to clicked button
+                    this.classList.add('active');
+                    
+                    const filter = this.getAttribute('data-filter');
+                    const propertyCards = document.querySelectorAll('.property-card');
+                    const noResultsDiv = document.getElementById('noResults');
+                    
+                    if (noResultsDiv) {
+                        noResultsDiv.style.display = 'none';
+                    }
+                    
+                    propertyCards.forEach((property) => {
+                        if (filter === 'all') {
+                            property.style.display = 'block';
+                        } else {
+                            // Simple filter logic without changing card structure
+                            const title = property.querySelector('h3').textContent.toLowerCase();
+                            const description = property.querySelector('p').textContent.toLowerCase();
+                            
+                            let shouldShow = false;
+                            switch(filter) {
+                                case 'sale':
+                                    shouldShow = title.includes('بيع') || description.includes('بيع');
+                                    break;
+                                case 'rent':
+                                    shouldShow = title.includes('إيجار') || description.includes('إيجار');
+                                    break;
+                                case 'land':
+                                    shouldShow = title.includes('أرض') || description.includes('أرض');
+                                    break;
+                                case 'commercial':
+                                    shouldShow = title.includes('تجاري') || description.includes('تجاري');
+                                    break;
+                            }
+                            
+                            property.style.display = shouldShow ? 'block' : 'none';
+                        }
+                    });
+                });
+            });
+        });
+
+        // Add enter key support for search
+        document.getElementById('searchInput').addEventListener('keypress', function(e) {
+            if (e.key === 'Enter') {
+                performSearch();
+            }
+        });
+
+        // Enhanced scroll indicator
+        window.addEventListener('scroll', function() {
+            const scrollTop = document.documentElement.scrollTop || document.body.scrollTop;
+            const scrollHeight = document.documentElement.scrollHeight - document.documentElement.clientHeight;
+            const scrolled = (scrollTop / scrollHeight) * 100;
+            document.getElementById('scrollIndicator').style.width = scrolled + '%';
+        });
+
+        // Enhanced header scroll effect
+        window.addEventListener('scroll', function() {
+            const header = document.getElementById('header');
+            const isDark = document.body.getAttribute('data-theme') === 'dark';
+            
+            if (window.scrollY > 100) {
+                header.style.background = isDark ? 'rgba(15, 23, 42, 0.95)' : 'rgba(37, 99, 235, 0.95)';
+                header.style.backdropFilter = 'blur(25px)';
+            } else {
+                header.style.background = isDark ? 'rgba(15, 23, 42, 0.8)' : 'rgba(37, 99, 235, 0.15)';
+                header.style.backdropFilter = 'blur(20px)';
+            }
+        });
+
+        // Modal functions
+        function openModal(modalId) {
+            document.getElementById(modalId).style.display = 'block';
+            setTimeout(() => {
+                document.querySelector(`#${modalId} .modal-content`).style.transform = 'scale(1)';
+                document.querySelector(`#${modalId} .modal-content`).style.opacity = '1';
+            }, 10);
+        }
+
+        function closeModal(modalId) {
+            document.querySelector(`#${modalId} .modal-content`).style.transform = 'scale(0.8)';
+            document.querySelector(`#${modalId} .modal-content`).style.opacity = '0';
+            setTimeout(() => {
+                document.getElementById(modalId).style.display = 'none';
+            }, 300);
+        }
+
+        window.onclick = function(event) {
+            if (event.target.classList.contains('modal')) {
+                const modalId = event.target.id;
+                closeModal(modalId);
+            }
+        }
+
+        // Smooth scrolling for navigation links
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function (e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({
+                        behavior: 'smooth',
+                        block: 'start'
+                    });
+                }
+            });
+        });
+
+        // Animation on scroll
+        function animateOnScroll() {
+            const cards = document.querySelectorAll('.property-card, .category-card, .service-card');
+            cards.forEach((card, index) => {
+                const cardTop = card.getBoundingClientRect().top;
+                const cardVisible = 150;
+                
+                if (cardTop < window.innerHeight - cardVisible) {
+                    setTimeout(() => {
+                        card.style.opacity = '1';
+                        card.style.transform = 'translateY(0) scale(1)';
+                    }, index * 100);
+                }
+            });
+        }
+
+        window.addEventListener('scroll', animateOnScroll);
+        window.addEventListener('load', animateOnScroll);
+
+        // Initialize card animations
+        document.querySelectorAll('.property-card, .category-card, .service-card').forEach(card => {
+            card.style.opacity = '0';
+            card.style.transform = 'translateY(30px) scale(0.9)';
+            card.style.transition = 'all 0.6s cubic-bezier(0.4, 0, 0.2, 1)';
+        });
+
+        document.querySelectorAll('.modal-content').forEach(modal => {
+            modal.style.transform = 'scale(0.8)';
+            modal.style.opacity = '0';
+            modal.style.transition = 'all 0.3s cubic-bezier(0.4, 0, 0.2, 1)';
+        });
+
+        const style = document.createElement('style');
+        style.textContent = `
+            @keyframes slideUp {
+                from { transform: translateY(20px); opacity: 0; }
+                to { transform: translateY(0); opacity: 1; }
+            }
+        `;
+        document.head.appendChild(style);
+
+        themeToggle.addEventListener('click', toggleTheme);
+    </script>
+    <script>
+async function api(url, opts={}) {
+  const r = await fetch(url, opts);
+  return r.json();
+}
+
+// === يرسم الكارت بنفس تصميمك القديم ===
+function propertyCard(p){
+  const priceText = (p.type==='rent')
+    ? Number(p.price).toLocaleString('ar-DZ')+' DA/شهر'
+    : Number(p.price).toLocaleString('ar-DZ')+' DA';
+
+  // لو الصورة موجودة من قاعدة البيانات
+  const img = p.image_url ? p.image_url :
+    (p.type==='rent' ? 'p3.png' :
+     p.type==='land' ? 'p4.png' :
+     p.type==='commercial' ? 'p2.png' : 'p1.png');
+
+  return `
+    <div class="property-card" data-category="${p.type}" data-price="${p.price}">
+      <div class="property-image" style="background-image:url('${img}')">
+        <div class="property-price">${priceText}</div>
+      </div>
+      <div class="property-info">
+        <h3>${p.title}</h3>
+        <p>${p.description || ''}</p>
+        <div class="property-details">
+          <span><i class="fa fa-bed"></i> ${p.bedrooms} غرف</span>
+          <span><i class="fa fa-bath"></i> ${p.bathrooms} حمامات</span>
+          <span><i class="fa fa-ruler-combined"></i> ${p.area} م²</span>
+        </div>
+        <div class="property-location"><i class="fa fa-map-marker-alt"></i> ${p.city || 'غير محدد'}</div>
+      </div>
+    </div>
+  `;
+}
+
+async function loadProperties(){
+  const grid = document.getElementById('propertiesGrid');
+  const active = document.querySelector('.filter-btn.active');
+  const type = active ? active.dataset.filter : 'all';
+  const q = document.getElementById('searchInput')?.value || '';
+  const url = new URL('api/list_properties.php', location.href);
+  if (q) url.searchParams.set('q', q);
+  if (type && type!=='all') url.searchParams.set('type', type);
+
+  try{
+    const data = await api(url);
+    if(data.ok){
+      if(data.items.length){
+        grid.innerHTML = data.items.map(propertyCard).join('');
+      }else{
+        grid.innerHTML = '<p style="grid-column:1/-1;text-align:center;opacity:.8">لا توجد نتائج.</p>';
+      }
+    }else{
+      grid.innerHTML = '<p style="grid-column:1/-1;text-align:center;color:#f66">تعذر تحميل العقارات</p>';
+    }
+  }catch(err){
+    grid.innerHTML = '<p style="grid-column:1/-1;text-align:center;color:#f66">خطأ في الاتصال</p>';
+  }
+}
+
+function setupFilters(){
+  document.querySelectorAll('.filter-btn').forEach(btn=>{
+    btn.addEventListener('click', ()=>{
+      document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+      btn.classList.add('active');
+      loadProperties();
+    });
+  });
+}
+
+function performSearch(){ loadProperties(); }
+
+document.addEventListener('DOMContentLoaded', ()=>{
+  setupFilters();
+  loadProperties();
+});
+</script>
+
+
+<!-- Aqari Shop: simple modal (injected if missing) -->
+<div id="propertyModal" class="modal" style="display:none">
+  <div class="modal-content">
+    <span class="close" onclick="this.closest('.modal').style.display='none'">&times;</span>
+    <div class="modal-image" style="width:100%;height:240px;background-size:cover;background-position:center;border-radius:12px;margin-bottom:12px;"></div>
+    <h2 class="modal-title"></h2>
+    <div class="modal-price" style="margin:6px 0;font-weight:bold;"></div>
+    <p class="modal-desc"></p>
+    <div class="modal-details">
+      <span class="modal-bed"></span> •
+      <span class="modal-bath"></span> •
+      <span class="modal-area"></span> •
+      <span class="modal-city"></span>
+    </div>
+    <p>👤 <span class="modal-owner"></span></p>
+    <!-- Added contact buttons to simple modal -->
+    <div class="modal-contact-buttons">
+        <a href="tel:+213675613026" class="modal-contact-btn phone-modal-btn">
+            <i class="fas fa-phone"></i> اتصل الآن
+        </a>
+        <a href="https://wa.me/213675613026" class="modal-contact-btn whatsapp-modal-btn" target="_blank">
+            <i class="fab fa-whatsapp"></i> واتساب
+        </a>
+    </div>
+  </div>
+</div>
+
+
+<!-- Aqari Shop dynamic properties (injected) -->
+<script>
+(function(){
+  // --- small guard to avoid double-injecting ---
+  if (window.__aqariInjected) return;
+  window.__aqariInjected = true;
+
+  async function aq_api(url, opts={}) {
+    const r = await fetch(url, opts);
+    try { return await r.json(); } catch(e){ return {ok:false, items:[], error:'bad_json'}; }
+  }
+
+  
+  function aq_propertyCard(p){
+    const safe = (v)=> (v===null||v===undefined) ? '' : String(v);
+    const priceNum = (typeof p.price === 'string') ? parseFloat(p.price) : Number(p.price || 0);
+    const priceText = (isNaN(priceNum) ? '' : priceNum.toLocaleString('ar-DZ')) + (p.type==='rent' ? ' DA/شهر' : ' DA');
+
+    let img = p.image_url ? p.image_url : 'p1.png';
+    if(img.startsWith('../')) img = img.replace('../','');
+
+    return `
+    <div class="property-card" data-category="${safe(p.type)}" data-price="${safe(p.price)}">
+      <div class="property-image-wrapper">
+        <img src="${img}" alt="${safe(p.title)}" class="property-img"/>
+        <div class="property-price-tag">${priceText}</div>
+      </div>
+      <div class="property-info">
+        <h3 class="property-title">${safe(p.title)}</h3>
+        <p class="property-desc">${safe(p.description)}</p>
+        <div class="property-details">
+          <span><i class="fa fa-bed"></i> ${safe(p.bedrooms)} غرف</span>
+          <span><i class="fa fa-bath"></i> ${safe(p.bathrooms)} حمامات</span>
+          <span><i class="fa fa-ruler-combined"></i> ${safe(p.area)} م²</span>
+        </div>
+        <button class="details-btn"
+          data-title="${safe(p.title)}"
+          data-price="${safe(p.price)}"
+          data-desc="${safe(p.description)}"
+          data-bed="${safe(p.bedrooms)}"
+          data-bath="${safe(p.bathrooms)}"
+          data-area="${safe(p.area)}"
+          data-city="${safe(p.city)}"
+          data-owner="${safe((p.first_name||"")+" "+(p.last_name||""))}" data-phone="${safe(p.phone)}"
+          data-img="${img}"
+        >عرض التفاصيل</button>
+      </div>
+    </div>`;
+  }
+
+  function aq_bindDetailsButtons(){
+    document.querySelectorAll('.details-btn').forEach(btn=>{
+      btn.addEventListener('click', ()=>{
+        const modal = document.getElementById('propertyModal');
+        if(!modal) return;
+        const priceNum = parseFloat(btn.dataset.price);
+        modal.querySelector('.modal-title') && (modal.querySelector('.modal-title').textContent = btn.dataset.title || '');
+        modal.querySelector('.modal-price') && (modal.querySelector('.modal-price').textContent = (isNaN(priceNum)?'—':priceNum.toLocaleString('ar-DZ'))+' DA');
+        modal.querySelector('.modal-desc') && (modal.querySelector('.modal-desc').textContent = btn.dataset.desc || '');
+        modal.querySelector('.modal-bed') && (modal.querySelector('.modal-bed').textContent = (btn.dataset.bed||'') + " غرف");
+        modal.querySelector('.modal-bath') && (modal.querySelector('.modal-bath').textContent = (btn.dataset.bath||'') + " حمامات");
+        modal.querySelector('.modal-area') && (modal.querySelector('.modal-area').textContent = (btn.dataset.area||'') + " م²");
+        modal.querySelector('.modal-city') && (modal.querySelector('.modal-city').textContent = btn.dataset.city || 'غير محدد');
+        modal.querySelector('.modal-owner') && (modal.querySelector('.modal-owner').textContent = btn.dataset.owner || 'غير متوفر');
+
+        // Optional preview image inside modal if element exists
+        const imgEl = modal.querySelector('.modal-image');
+        if (imgEl) imgEl.style.backgroundImage = "url('" + (btn.dataset.img||'') + "')";
+
+        const phone = btn.dataset.phone || '';
+        const formattedPhone = phone.replace(/^0/, '213'); // Convert 0675613026 to 213675613026
+        const phoneBtn = modal.querySelector('.phone-modal-btn');
+        const whatsappBtn = modal.querySelector('.whatsapp-modal-btn');
+        const propertyTitle = btn.dataset.title || '';
+        
+        if(phoneBtn) phoneBtn.href = "tel:+" + formattedPhone;
+        if(whatsappBtn) {
+            const message = encodeURIComponent(`مرحبا، أريد الاستفسار عن ${propertyTitle}`);
+            whatsappBtn.href = `https://wa.me/${formattedPhone}?text=${message}`;
+        }
+
+        modal.style.display = 'block';
+      });
+    });
+  }
+
+  async function aq_loadProperties(){
+    const grid = document.getElementById('propertiesGrid') || document.querySelector('.properties-grid');
+    if(!grid) return;
+
+    const active = document.querySelector('.filter-btn.active');
+    const type = active ? active.dataset.filter : 'all';
+    const qInput = document.getElementById('searchInput');
+    const q = qInput ? qInput.value : '';
+
+    // Build API URL (relative to current page)
+    const url = new URL('api/list_properties.php', location.href);
+    if (q) url.searchParams.set('q', q);
+    if (type && type!=='all') url.searchParams.set('type', type);
+
+    try{
+      const data = await aq_api(url);
+      if(data && data.ok){
+        if(Array.isArray(data.items) && data.items.length){
+          grid.innerHTML = data.items.map(aq_propertyCard).join('');
+          aq_bindDetailsButtons();
+        }else{
+          grid.innerHTML = '<p style="grid-column:1/-1;text-align:center;opacity:.8">لا توجد نتائج.</p>';
+        }
+      }else{
+        grid.innerHTML = '<p style="grid-column:1/-1;text-align:center;color:#f66">تعذر تحميل العقارات</p>';
+      }
+    }catch(err){
+      grid.innerHTML = '<p style="grid-column:1/-1;text-align:center;color:#f66">خطأ في الاتصال</p>';
+    }
+  }
+
+  function aq_setupFilters(){
+    document.querySelectorAll('.filter-btn').forEach(btn=>{
+      btn.addEventListener('click', ()=>{
+        document.querySelectorAll('.filter-btn').forEach(b=>b.classList.remove('active'));
+        btn.classList.add('active');
+        aq_loadProperties();
+      });
+    });
+  }
+
+  document.addEventListener('DOMContentLoaded', ()=>{
+    aq_setupFilters();
+    aq_loadProperties();
+  });
+})();
+</script>
+<script>
+fetch("api/get_user.php")
+  .then(res => res.json())
+  .then(user => {
+    if (user.ok && user.role === "seller") {
+      document.getElementById("addPropertyBtn").style.display = "inline-block";
+    }
+  })
+  .catch(err => console.error("Error fetching user info:", err));
+</script>
+
+
+<script>
+document.addEventListener('DOMContentLoaded', function () {
+  const btnDesktop = document.getElementById('addPropertyBtn'); // زر الديسكتوب
+  const btnMobile  = document.getElementById('addPropertyBtnMobile'); // زر الموبايل
+
+  fetch('api/get_user.php', { credentials: 'include' })
+    .then(res => res.json())
+    .then(data => {
+      if (data && data.ok && data.user && data.user.role === 'seller') {
+        if (btnDesktop) btnDesktop.classList.remove('d-none');
+        if (btnMobile) btnMobile.classList.remove('d-none');
+      } else {
+        if (btnDesktop) btnDesktop.classList.add('d-none');
+        if (btnMobile) btnMobile.classList.add('d-none');
+      }
+    })
+    .catch(err => console.error('get_user error:', err));
+});
+</script>
+
+<script>
+        async function loadAdsGrid(){
+            const res = await fetch('api/ads_list.php');
+            const data = await res.json();
+            const track = document.getElementById('adsTrack');
+            const loading = document.getElementById('adsLoading');
+            
+            loading.style.display = 'block';
+            track.style.display = 'none';
+            
+            if(!data.ok || !data.items.length){
+                track.innerHTML = `
+                    <div style="width: 900px; height: 500px; text-align: center; display: flex; align-items: center; justify-content: center;">
+                        <div style="background: #fff; border-radius: 16px; padding: 40px; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08); max-width: 400px; margin: 0 auto;">
+                            <div style="width: 64px; height: 64px; background: #f1f5f9; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px;">
+                                <svg width="32" height="32" fill="#94a3b8" viewBox="0 0 24 24">
+                                    <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/>
+                                </svg>
+                            </div>
+                            <h3 style="font-family: 'Segoe UI', Tahoma, sans-serif; color: #1e293b; margin-bottom: 8px; font-size: 1.25rem; font-weight: 600;">لا توجد إعلانات حالياً</h3>
+                            <p style="color: #64748b; font-family: 'Segoe UI', Tahoma, sans-serif; line-height: 1.5;">سيتم عرض الإعلانات الجديدة هنا قريباً</p>
+                        </div>
+                    </div>
+                `;
+                loading.style.display = 'none';
+                track.style.display = 'block';
+                return;
+            }
+
+            loading.style.display = 'none';
+            track.style.display = 'block';
+
+            const adsHTML = data.items.map((a, index) => `
+                <div class="ad-item ${index === 0 ? 'active' : ''}" style="
+                    background: #fff;
+                    border-radius: 16px;
+                    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+                    overflow: hidden;
+                    border: 1px solid #f1f5f9;
+                    cursor: pointer;
+                " onclick="viewAd('${a.id || index}')">
+                    <div style="position: relative; overflow: hidden; height: 100%; display: flex; align-items: center; justify-content: center;">
+                        ${a.media_type === 'video'
+                            ? `<video class="ad-media" src="${a.url}" muted autoplay loop style="
+                                width: 100%;
+                                height: 100%;
+                                object-fit: cover;
+                                background: #f8fafc;
+                            "></video>`
+                            : `<img class="ad-media" src="${a.url}" alt="إعلان" style="
+                                width: 100%;
+                                height: 100%;
+                                object-fit: cover;
+                                background: #f8fafc;
+                            " onerror="this.style.background='#f8fafc'; this.style.display='flex'; this.style.alignItems='center'; this.style.justifyContent='center'; this.innerHTML='<span style=color:#94a3b8;font-family:Segoe UI,Tahoma,sans-serif>صورة غير متاحة</span>';">`
+                        }
+                    </div>
+                </div>
+            `).join('');
+
+            track.innerHTML = adsHTML;
+            
+            let currentIndex = 0;
+            const totalAds = data.items.length;
+            const adItems = track.querySelectorAll('.ad-item');
+            
+            let carouselInterval;
+            
+            function showNextAd() {
+                // Hide current ad
+                adItems[currentIndex].classList.remove('active');
+                
+                // Move to next ad
+                currentIndex = (currentIndex + 1) % totalAds;
+                
+                // Show next ad
+                adItems[currentIndex].classList.add('active');
+            }
+            
+            // Start automatic carousel
+            function startCarousel() {
+                carouselInterval = setInterval(showNextAd, 4000);
+            }
+            
+            function stopCarousel() {
+                if (carouselInterval) {
+                    clearInterval(carouselInterval);
+                }
+            }
+            
+            // Initialize carousel
+            startCarousel();
+            
+            track.addEventListener('mouseenter', stopCarousel);
+            track.addEventListener('mouseleave', startCarousel);
+        }
+
+        function handleError(error) {
+            const track = document.getElementById('adsTrack');
+            const loading = document.getElementById('adsLoading');
+            loading.style.display = 'none';
+            track.style.display = 'block';
+            track.innerHTML = `
+                <div style="width: 900px; height: 500px; text-align: center; display: flex; align-items: center; justify-content: center;">
+                    <div style="background: #fff; border-radius: 16px; padding: 40px; box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08); max-width: 400px; margin: 0 auto; border-left: 4px solid #ef4444;">
+                        <div style="width: 64px; height: 64px; background: #fef2f2; border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px;">
+                            <svg width="32" height="32" fill="#ef4444" viewBox="0 0 24 24">
+                                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/>
+                            </svg>
+                        </div>
+                        <h3 style="font-family: 'Segoe UI', Tahoma, sans-serif; color: #1e293b; margin-bottom: 8px; font-size: 1.25rem; font-weight: 600;">خطأ في تحميل الإعلانات</h3>
+                        <p style="color: #64748b; font-family: 'Segoe UI', Tahoma, sans-serif; line-height: 1.5; margin-bottom: 20px;">حدث خطأ أثناء تحميل الإعلانات. يرجى المحاولة مرة أخرى.</p>
+                        <button onclick="loadAdsGrid()" style="
+                            background: #ef4444;
+                            color: white;
+                            border: none;
+                            padding: 10px 20px;
+                            border-radius: 8px;
+                            font-family: 'Segoe UI', Tahoma, sans-serif;
+                            font-size: 0.875rem;
+                            font-weight: 500;
+                            cursor: pointer;
+                            transition: background 0.2s ease;
+                        " onmouseover="this.style.background='#dc2626'" onmouseout="this.style.background='#ef4444'">
+                            إعادة المحاولة
+                        </button>
+                    </div>
+                </div>
+            `;
+            console.error('Error loading ads:', error);
+        }
+
+        function viewAd(adId) {
+            // You can implement ad viewing logic here
+            console.log('Viewing ad:', adId);
+            // Example: window.open(`/ad/${adId}`, '_blank');
+        }
+
+        document.addEventListener('DOMContentLoaded', loadAdsGrid);
+    </script>
+    
+</body>
+</html>

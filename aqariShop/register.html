@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes, maximum-scale=5.0">
+    <title>إنشاء حساب - Aqari Shop</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --primary-blue: #1e40af;
+            --secondary-blue: #3b82f6;
+            --light-blue: #dbeafe;
+            --dark-blue: #1e3a8a;
+            --accent-blue: #60a5fa;
+            --glass-bg: rgba(59, 130, 246, 0.1);
+            --glass-border: rgba(59, 130, 246, 0.2);
+            --glass-shadow: 0 8px 32px 0 rgba(30, 64, 175, 0.37);
+            --container-padding: 1rem;
+        }
+
+        [data-theme="dark"] {
+            --primary-blue: #60a5fa;
+            --secondary-blue: #93c5fd;
+            --light-blue: #1e3a8a;
+            --dark-blue: #0f172a;
+            --accent-blue: #bfdbfe;
+            --glass-bg: rgba(30, 58, 138, 0.2);
+            --glass-border: rgba(96, 165, 250, 0.2);
+            --glass-shadow: 0 8px 32px 0 rgba(30, 64, 175, 0.5);
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, var(--primary-blue) 0%, var(--secondary-blue) 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: clamp(0.5rem, 2vw, 1rem);
+            padding-top: clamp(1rem, 4vh, 2rem);
+            transition: all 0.3s ease;
+            -webkit-font-smoothing: antialiased;
+            -moz-osx-font-smoothing: grayscale;
+        }
+
+        [data-theme="dark"] body {
+            background: linear-gradient(135deg, var(--dark-blue) 0%, var(--primary-blue) 100%);
+        }
+
+        .register-container {
+            background: var(--glass-bg);
+            backdrop-filter: blur(20px);
+            border: 1px solid var(--glass-border);
+            border-radius: 20px;
+            padding: clamp(1.5rem, 4vw, 3rem);
+            width: 100%;
+            max-width: clamp(320px, 95vw, 500px);
+            box-shadow: var(--glass-shadow);
+            margin: clamp(0.5rem, 2vw, 1rem) auto;
+            position: relative;
+        }
+
+        .theme-toggle {
+            position: absolute;
+            top: 1rem;
+            left: 1rem;
+            background: var(--glass-bg);
+            border: 1px solid var(--glass-border);
+            color: white;
+            padding: 0.75rem;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s;
+            backdrop-filter: blur(10px);
+            width: clamp(40px, 8vw, 50px);
+            height: clamp(40px, 8vw, 50px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-width: clamp(40px, 8vw, 50px);
+            min-height: clamp(40px, 8vw, 50px);
+        }
+
+        .theme-toggle:hover {
+            background: var(--accent-blue);
+            color: var(--dark-blue);
+            transform: scale(1.1);
+        }
+
+        .logo {
+            text-align: center;
+            margin-bottom: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        /* Added styles for logo image */
+        .logo-image {
+            margin-bottom: 1rem;
+        }
+
+        .logo-image img {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            border: 3px solid rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(10px);
+            background: var(--glass-bg);
+            padding: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .logo-image img:hover {
+            transform: scale(1.05);
+            border-color: var(--accent-blue);
+        }
+
+        .logo h1 {
+            color: white;
+            font-size: clamp(1.8rem, 4vw, 2.2rem);
+            margin-bottom: 0.3rem;
+            text-shadow: 2px 2px 4px rgba(30, 64, 175, 0.5);
+            font-weight: 700;
+        }
+
+        /* Added styles for English subtitle */
+        .logo h2 {
+            color: rgba(255, 255, 255, 0.8);
+            font-size: clamp(1rem, 3vw, 1.2rem);
+            margin-bottom: 0.5rem;
+            font-weight: 400;
+            letter-spacing: 1px;
+        }
+
+        .logo p {
+            color: rgba(255, 255, 255, 0.9);
+            font-size: clamp(0.9rem, 2.5vw, 1rem);
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            display: block;
+            color: white;
+            margin-bottom: 0.5rem;
+            font-weight: 500;
+            font-size: 1rem;
+        }
+
+        .form-group select,
+        .form-group input {
+            width: 100%;
+            padding: clamp(0.8rem, 3vw, 1rem);
+            border: 2px solid var(--glass-border);
+            border-radius: 10px;
+            background: var(--glass-bg);
+            color: white;
+            font-size: clamp(0.9rem, 3vw, 1rem);
+            transition: all 0.3s;
+            backdrop-filter: blur(10px);
+            -webkit-appearance: none;
+            -moz-appearance: none;
+            appearance: none;
+            min-height: clamp(44px, 8vw, 50px);
+        }
+
+        .form-group input::placeholder {
+            color: rgba(255, 255, 255, 0.7);
+        }
+
+        .form-group select option {
+            background: var(--primary-blue);
+            color: white;
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--accent-blue);
+            background: rgba(255, 255, 255, 0.15);
+            box-shadow: 0 0 0 3px rgba(96, 165, 250, 0.2);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: clamp(0.5rem, 2vw, 1rem);
+        }
+
+        .btn {
+            width: 100%;
+            padding: clamp(0.8rem, 3vw, 1rem);
+            background: var(--primary-blue);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: clamp(1rem, 3vw, 1.1rem);
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            backdrop-filter: blur(10px);
+            border: 1px solid var(--accent-blue);
+            min-height: clamp(44px, 8vw, 50px);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+        }
+
+        .btn:hover {
+            background: var(--accent-blue);
+            color: var(--dark-blue);
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(30, 64, 175, 0.4);
+        }
+
+        .btn:disabled {
+            opacity: 0.6;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .links {
+            text-align: center;
+            margin-top: 1.5rem;
+        }
+
+        .links a {
+            color: rgba(255, 255, 255, 0.9);
+            text-decoration: none;
+            transition: color 0.3s;
+            display: inline-block;
+            padding: 0.5rem;
+            border-radius: 8px;
+        }
+
+        .links a:hover {
+            color: var(--accent-blue);
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        @media (min-width: 600px) {
+            .form-row {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .register-container {
+                padding: 1rem;
+                margin: 0.25rem;
+            }
+
+            .logo {
+                margin-bottom: 1rem;
+                margin-top: 0.5rem;
+            }
+
+            .form-group {
+                margin-bottom: 0.8rem;
+            }
+
+            .links {
+                margin-top: 1rem;
+            }
+        }
+
+        @media (max-height: 600px) and (orientation: landscape) {
+            body {
+                padding-top: 0.5rem;
+            }
+
+            .register-container {
+                margin: 0.25rem auto;
+            }
+
+            .logo {
+                margin-bottom: 0.5rem;
+                margin-top: 0.25rem;
+            }
+
+            .form-group {
+                margin-bottom: 0.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <button class="theme-toggle" onclick="toggleTheme()" title="تبديل الوضع المظلم" aria-label="تبديل الوضع المظلم">
+        <i class="fas fa-moon" id="themeIcon"></i>
+    </button>
+
+    <div class="register-container">
+        <div class="logo">
+            <!-- Added logo image above the title -->
+            <div class="logo-image">
+                <img src="logo1.png" alt="Aqari Shop Logo" />
+            </div>
+            <h1>عقاري شوب</h1>
+            <h2>Aqari Shop</h2>
+            <p>إنشاء حساب جديد</p>
+        </div>
+
+        <form id="registerForm">
+            <div class="form-group">
+                <label>نوع الحساب</label>
+                <select id="userType" required>
+                    <option value="buyer">مشتري</option>
+                    <option value="seller">بائع</option>
+                    <option value="ads_admin">مسؤول إعلانات</option>
+                </select>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label>الاسم الأول</label>
+                    <input id="firstName" required>
+                </div>
+                <div class="form-group">
+                    <label>الاسم الأخير</label>
+                    <input id="lastName" required>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>البريد الإلكتروني</label>
+                <input type="email" id="email" required>
+            </div>
+
+            <div class="form-group">
+                <label>رقم الهاتف</label>
+                <input id="phone">
+            </div>
+
+            <div class="form-group">
+                <label>كلمة المرور (6 أحرف على الأقل)</label>
+                <input type="password" id="password" minlength="6" required>
+            </div>
+
+            <div class="form-group">
+                <label>المدينة</label>
+                <input id="city">
+            </div>
+
+            <button id="registerBtn" type="submit" class="btn">إنشاء حساب</button>
+        </form>
+
+        <div class="links">
+            <p>لديك حساب؟ <a href="login.html">تسجيل الدخول</a></p>
+        </div>
+    </div>
+
+    <script>
+        function toggleTheme() {
+            const body = document.body;
+            const themeIcon = document.getElementById('themeIcon');
+            
+            if (body.getAttribute('data-theme') === 'dark') {
+                body.removeAttribute('data-theme');
+                themeIcon.className = 'fas fa-moon';
+                localStorage.setItem('theme', 'light');
+            } else {
+                body.setAttribute('data-theme', 'dark');
+                themeIcon.className = 'fas fa-sun';
+                localStorage.setItem('theme', 'dark');
+            }
+        }
+
+        // Load saved theme
+        const savedTheme = localStorage.getItem('theme');
+        const themeIcon = document.getElementById('themeIcon');
+        
+        if (savedTheme === 'dark') {
+            document.body.setAttribute('data-theme', 'dark');
+            themeIcon.className = 'fas fa-sun';
+        }
+
+        document.getElementById('registerForm').addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const map = new FormData();
+            map.append('role', document.getElementById('userType').value);
+            map.append('first_name', document.getElementById('firstName').value.trim());
+            map.append('last_name', document.getElementById('lastName').value.trim());
+            map.append('email', document.getElementById('email').value.trim().toLowerCase());
+            map.append('phone', document.getElementById('phone').value.trim());
+            map.append('city', document.getElementById('city').value.trim());
+            map.append('password', document.getElementById('password').value);
+
+            const btn = document.getElementById('registerBtn'); 
+            btn.disabled = true;
+            try {
+                const res = await fetch('api/register.php', { method:'POST', body: map });
+                const data = await res.json();
+                if (data.ok) { 
+                    alert('تم التسجيل بنجاح! يمكنك تسجيل الدخول الآن.'); 
+                    location.href='login.html'; 
+                } else { 
+                    alert('تعذر إنشاء الحساب: ' + (data.error || 'خطأ')); 
+                    btn.disabled = false; 
+                }
+            } catch(e) { 
+                alert('حدث خطأ'); 
+                btn.disabled = false; 
+            }
+        });
+    </script>
+</body>
+</html>

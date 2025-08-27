@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>إضافة عقار - Aqari Shop</title>
+  <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+  <style>
+    body{
+      font-family:system-ui,-apple-system,Segoe UI,Tahoma;
+      background:linear-gradient(135deg,#1e40af,#3b82f6);
+      color:#fff;
+      margin:0;
+      min-height:100vh;
+      padding:32px 20px; /* increased top/bottom padding for better spacing */
+    }
+    .wrap{
+      max-width:1000px; /* increased max-width for more professional layout */
+      margin:auto;
+      background:rgba(255,255,255,.08);
+      backdrop-filter:blur(12px);
+      border:1px solid rgba(255,255,255,.15);
+      border-radius:20px; /* slightly larger border radius */
+      padding:40px; /* increased padding for more breathing room */
+    }
+    .top{
+      display:flex;
+      justify-content:space-between;
+      gap:16px; /* increased gap */
+      margin-bottom:32px; /* added margin bottom for better separation */
+    }
+    a.back{
+      color:#fff;
+      text-decoration:none;
+      border:1px solid rgba(255,255,255,.25);
+      padding:12px 20px; /* increased padding for better button size */
+      border-radius:12px; /* slightly larger border radius */
+      font-size:14px; /* added explicit font size */
+      transition:all 0.2s ease; /* added smooth transition */
+    }
+    a.back:hover{
+      background:rgba(255,255,255,.1); /* added hover effect */
+    }
+    h2{
+      font-size:28px; /* increased heading size */
+      margin:0 0 8px 0; /* better margin control */
+      font-weight:600; /* added font weight */
+    }
+    p{
+      font-size:16px; /* increased paragraph font size */
+      margin:0 0 32px 0; /* increased bottom margin */
+    }
+    .grid{
+      display:grid;
+      grid-template-columns:1fr 1fr;
+      gap:24px; /* increased gap for better spacing */
+      margin-bottom:24px; /* added margin bottom */
+    }
+    .grid-1{
+      grid-template-columns:1fr;
+    }
+    /* Added special grid for number inputs to make them smaller and more professional */
+    .grid-numbers{
+      display:grid;
+      grid-template-columns:1fr 1fr 1fr;
+      gap:20px;
+      margin-bottom:24px;
+    }
+    label{
+      display:block; /* made labels block elements */
+      margin-bottom:8px; /* added margin bottom */
+      font-size:15px; /* added font size */
+      font-weight:500; /* added font weight */
+    }
+    /* Improved base input styling with better height and professional proportions */
+    input,select,textarea,button{
+      width:100%;
+      padding:18px 16px; /* increased vertical padding for better height */
+      border-radius:12px;
+      border:1px solid rgba(255,255,255,.25);
+      background:rgba(0,0,0,.15);
+      color:#fff;
+      font-size:16px; /* increased font size for better readability */
+      line-height:1.4; /* added line height for better text spacing */
+      min-height:56px; /* added consistent minimum height */
+      box-sizing:border-box; /* ensure consistent sizing */
+      transition:all 0.2s ease;
+    }
+    /* Special styling for number inputs to make them more compact and professional */
+    input[type="number"]{
+      padding:16px 12px; /* slightly less horizontal padding for number inputs */
+      text-align:center; /* center align numbers for better appearance */
+      font-weight:500; /* slightly bolder numbers */
+      min-height:52px; /* slightly smaller height for number inputs */
+    }
+    /* Enhanced text inputs with better proportions */
+    input[type="text"], input:not([type]){
+      padding:18px 16px;
+      min-height:56px;
+    }
+    /* Improved select styling for better professional appearance */
+    select{
+      padding:18px 16px;
+      min-height:56px;
+      cursor:pointer;
+    }
+    input:focus,select:focus,textarea:focus{
+      outline:none; /* removed default outline */
+      border-color:rgba(255,255,255,.5); /* added focus state */
+      background:rgba(0,0,0,.2); /* darker background on focus */
+      transform:translateY(-1px); /* subtle lift effect on focus */
+    }
+    /* Enhanced textarea with better professional proportions */
+    textarea{
+      min-height:120px; /* optimized height for better content visibility */
+      padding:18px 16px; /* consistent padding with other inputs */
+      resize:vertical;
+      line-height:1.5; /* better line spacing for text content */
+    }
+    /* Improved file input styling */
+    input[type="file"]{
+      padding:16px;
+      min-height:52px;
+      cursor:pointer;
+    }
+    button{
+      background:#1e293b;
+      border:none;
+      cursor:pointer;
+      font-weight:600;
+      font-size:16px;
+      min-height:56px; /* consistent button height */
+      padding:18px 24px; /* better button padding */
+    }
+    button:hover{
+      background:#334155; /* added hover effect */
+      transform:translateY(-1px); /* subtle lift effect */
+    }
+    .preview{
+      height:240px; /* increased preview height */
+      border:2px dashed rgba(255,255,255,.3);
+      border-radius:12px;
+      display:flex;
+      align-items:center;
+      justify-content:center;
+      margin-top:12px; /* increased margin top */
+      overflow:hidden;
+      font-size:14px; /* added font size for preview text */
+    }
+    .preview img{
+      max-width:100%;
+      max-height:100%; /* added max-height */
+      object-fit:cover; /* added object-fit for better image display */
+    }
+    .form-actions{
+      display:flex;
+      gap:16px; /* increased gap */
+      margin-top:32px; /* increased margin top */
+    }
+    .form-actions button{
+      min-height:56px; /* consistent action button height */
+      flex:1; /* equal width buttons */
+    }
+    @media(max-width:768px){ /* adjusted breakpoint */
+      .wrap{
+        padding:24px; /* reduced padding on mobile */
+      }
+      .grid{
+        grid-template-columns:1fr;
+        gap:20px; /* adjusted gap for mobile */
+      }
+      /* Responsive grid for number inputs on mobile */
+      .grid-numbers{
+        grid-template-columns:1fr 1fr;
+        gap:16px;
+      }
+      h2{
+        font-size:24px; /* smaller heading on mobile */
+      }
+      /* Adjusted input sizes for mobile */
+      input,select,textarea,button{
+        min-height:52px;
+        font-size:16px; /* maintain readable size on mobile */
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="top">
+      <a class="back" href="index.html"><i class="fa fa-arrow-right"></i> الرجوع للرئيسية</a>
+      <a class="back" href="#" id="logout">تسجيل الخروج</a>
+    </div>
+    <h2>➕ إضافة عقار جديد</h2>
+    <p style="opacity:.9">هذه الصفحة للبائعين فقط.</p>
+
+    <form id="propForm" enctype="multipart/form-data">
+      <div class="grid">
+        <div>
+          <label>العنوان</label>
+          <input name="title" required placeholder="مثال: شقة 3 غرف في الجزائر العاصمة">
+        </div>
+        <div>
+          <label>النوع</label>
+          <select name="type" required>
+            <option value="">اختر النوع</option>
+            <option value="sale">للبيع</option>
+            <option value="rent">للإيجار</option>
+            <option value="land">أراضي</option>
+            <option value="commercial">تجاري</option>
+          </select>
+        </div>
+        <div>
+          <label>السعر (DA)</label>
+          <input type="number" step="0.01" min="0" name="price" required>
+        </div>
+        <div>
+          <label>المدينة</label>
+          <input name="city" placeholder="Algiers / Oran ...">
+        </div>
+      </div>
+
+      <!-- Grouped number inputs in a special grid for better professional layout -->
+      <div class="grid-numbers">
+        <div>
+          <label>غرف النوم</label>
+          <input type="number" min="0" name="bedrooms" value="0">
+        </div>
+        <div>
+          <label>الحمامات</label>
+          <input type="number" min="0" name="bathrooms" value="0">
+        </div>
+        <div>
+          <label>المساحة (م²)</label>
+          <input type="number" min="0" name="area" value="0">
+        </div>
+      </div>
+
+      <div class="grid">
+        <div>
+          <label>صورة العقار (اختياري)</label>
+          <input type="file" name="image" id="image" accept="image/*">
+          <div class="preview" id="preview">معاينة الصورة تظهر هنا</div>
+        </div>
+        <div>
+          <label>الوصف</label>
+          <textarea name="description" placeholder="اكتب وصفًا موجزًا للعقار"></textarea>
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button type="submit">💾 حفظ العقار</button>
+        <button type="button" onclick="location.href='index.html'">إلغاء</button>
+      </div>
+    </form>
+  </div>
+
+  <script>
+  async function api(url,opts={}){const r=await fetch(url,opts);return r.json();}
+  document.getElementById('image').addEventListener('change', (e)=>{
+    const f=e.target.files[0]; const p=document.getElementById('preview');
+    if(!f){ p.textContent='معاينة الصورة تظهر هنا'; return; }
+    const img=document.createElement('img'); img.src=URL.createObjectURL(f);
+    p.innerHTML=''; p.appendChild(img);
+  });
+  document.getElementById('logout').addEventListener('click', async (e)=>{
+    e.preventDefault(); await api('api/logout.php'); location.href='login.html';
+  });
+  document.getElementById('propForm').addEventListener('submit', async (e)=>{
+    e.preventDefault();
+    const fd=new FormData(e.target);
+    try{
+      const res=await fetch('api/add_property.php',{method:'POST',body:fd});
+      const data=await res.json();
+      if(data.ok){ alert('تمت إضافة العقار بنجاح'); location.href='index.html'; }
+      else{ alert('تعذر الإضافة: '+(data.error||'خطأ')); }
+    }catch(err){ alert('حدث خطأ غير متوقع'); }
+  });
+  // optional check
+  (async ()=>{
+    const me=await api('api/me.php');
+    if(!me.user || me.user.role!=='seller'){
+      // يمكنك تفعيل التحويل:
+      // location.href='login.html';
+    }
+  })();
+  </script>
+</body>
+</html>

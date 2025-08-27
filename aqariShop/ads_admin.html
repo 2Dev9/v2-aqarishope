@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>لوحة الإعلانات - Aqari Shop</title>
+<style>
+  body {font-family: Tahoma, Arial, sans-serif; background:#f5f7fb; margin:0; padding:0;}
+  header {background:#1e40af;color:#fff;padding:16px 20px;display:flex;align-items:center;justify-content:space-between}
+  .container{max-width:1000px;margin:20px auto;padding:0 16px}
+  .card{background:#fff;border-radius:10px;padding:16px;margin-bottom:16px;box-shadow:0 4px 12px rgba(0,0,0,0.08)}
+  table{width:100%;border-collapse:collapse}
+  th,td{border-bottom:1px solid #ddd;padding:8px;text-align:center}
+  img,video{max-width:200px;border-radius:8px}
+  button{padding:6px 12px;margin:2px;border:none;border-radius:6px;cursor:pointer}
+  .danger{background:#ef4444;color:#fff}
+  .primary{background:#1e40af;color:#fff}
+</style>
+</head>
+<body>
+<header>
+  <strong>لوحة إدارة الإعلانات</strong>
+  <nav>
+    <a href="index.html" style="color:#fff;margin-left:15px">الرئيسية</a>
+    <a href="api/logout.php" style="color:#fff">تسجيل الخروج</a>
+  </nav>
+</header>
+<div class="container">
+  <div class="card">
+    <h3>إضافة إعلان جديد</h3>
+    <form id="adForm">
+      <label>عنوان الإعلان</label>
+      <input type="text" name="title" required><br>
+      <label>رابط (اختياري)</label>
+      <input type="url" name="link_url" placeholder="https://"><br>
+      <label>ملف صورة أو فيديو</label>
+      <input type="file" name="media" accept="image/*,video/*" required><br>
+      <label>الحالة</label>
+      <select name="is_active"><option value="1">مفعل</option><option value="0">غير مفعل</option></select><br><br>
+      <button type="submit" class="primary">نشر الإعلان</button>
+    </form>
+  </div>
+  <div class="card">
+    <h3>كل الإعلانات</h3>
+    <div id="adsList">جار التحميل...</div>
+  </div>
+</div>
+<script>
+async function api(url,opts){
+  let r=await fetch(url,opts);return await r.json();
+}
+async function ensureAdmin(){
+  let r=await api('api/me.php');
+  if(!(r.ok && r.user && r.user.role==='ads_admin')) location.href='index.html';
+}
+async function loadAds(){
+  let data=await api('api/ads_list.php?all=1');
+  let div=document.getElementById('adsList');
+  if(!data.ok){div.textContent='خطأ';return;}
+  if(!data.items.length){div.textContent='لا توجد إعلانات';return;}
+  div.innerHTML='<table><tr><th>العنوان</th><th>معاينة</th><th>الحالة</th><th>إجراءات</th></tr>'+
+    data.items.map(a=>`<tr>
+      <td>${a.title}</td>
+      <td>${a.media_type==='video'
+        ?'<video src="'+a.url+'" width="200" controls muted></video>'
+        :'<img src="'+a.url+'" width="200">'}</td>
+      <td>${a.is_active==1?'✅ مفعل':'❌ غير مفعل'}</td>
+      <td>
+        <button onclick="toggleAd(${a.id},${a.is_active?0:1})">${a.is_active? 'تعطيل':'تفعيل'}</button>
+        <button class="danger" onclick="deleteAd(${a.id})">حذف</button>
+      </td>
+    </tr>`).join('')+'</table>';
+}
+async function toggleAd(id,to){
+  let fd=new FormData();fd.append('id',id);fd.append('is_active',to);
+  let d=await api('api/ads_toggle.php',{method:'POST',body:fd});
+  if(d.ok) loadAds();
+}
+async function deleteAd(id){
+  if(!confirm('تأكيد الحذف؟')) return;
+  let fd=new FormData();fd.append('id',id);
+  let d=await api('api/ads_delete.php',{method:'POST',body:fd});
+  if(d.ok) loadAds();
+}
+document.getElementById('adForm').addEventListener('submit',async e=>{
+  e.preventDefault();
+  let fd=new FormData(e.target);
+  let d=await api('api/ads_upload.php',{method:'POST',body:fd});
+  if(d.ok){e.target.reset();loadAds();}else{alert('خطأ:'+d.error);}
+});
+ensureAdmin().then(loadAds);
+</script>
+</body>
+</html>
